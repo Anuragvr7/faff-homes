@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>faff homes — find a place. skip the faff.</title>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=general-sans@400,500,600&f[]=fraunces@ital,opsz,wght@1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#015462;
+  --orange:#f5ac55;
+  --coral:#ee5a36;
+  --cream:#f6f4ef;
+  --cream2:#f0ece3;
+  --tan:#d8bf93;
+  --mint:#aae0d5;
+  --mint2:#83c4ba;
+  --radius:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--cream);
+  color:var(--teal);
+  font-family:'General Sans',Arial,Helvetica,sans-serif;
+  font-size:16px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.display{font-family:'Clash Display',Arial,Helvetica,sans-serif;font-weight:600;line-height:1.08;letter-spacing:-0.01em;}
+.accent{font-family:'Fraunces',Georgia,serif;font-style:italic;font-weight:400;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:var(--cream);
+  border-bottom:1.5px solid var(--tan);
+}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;gap:12px;flex-wrap:wrap;}
+.wordmark{font-family:'Clash Display';font-weight:700;font-size:22px;letter-spacing:-0.02em;}
+.wordmark .dot{color:var(--coral);}
+.nav{display:flex;gap:8px;flex-wrap:wrap;}
+.nav a{
+  font-size:14px;font-weight:500;padding:8px 16px;border-radius:999px;
+  border:1.5px solid var(--teal);transition:all .15s ease;
+}
+.nav a:hover{background:var(--mint);}
+.nav a.active{background:var(--teal);color:var(--cream);}
+.nav a.post{background:var(--coral);border-color:var(--coral);color:#fff;}
+.nav a.post:hover{background:var(--orange);border-color:var(--orange);color:var(--teal);}
+
+/* hero */
+.hero{padding:64px 0 40px;text-align:left;}
+.hero h1{font-size:clamp(40px,8vw,84px);font-weight:700;}
+.hero h1 .accent{color:var(--coral);font-weight:600;}
+.hero p{margin-top:16px;font-size:18px;max-width:520px;}
+.searchbar{
+  margin-top:28px;display:flex;gap:10px;max-width:560px;
+  background:#fff;border:2px solid var(--teal);border-radius:999px;padding:6px 6px 6px 22px;
+}
+.searchbar input{
+  flex:1;border:none;outline:none;background:transparent;
+  font-family:inherit;font-size:16px;color:var(--teal);min-width:0;
+}
+.searchbar button{
+  background:var(--teal);color:var(--cream);border:none;border-radius:999px;
+  padding:12px 26px;font-size:15px;font-weight:600;
+}
+.searchbar button:hover{background:var(--coral);}
+
+/* chips */
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+.chip{
+  padding:8px 16px;border-radius:999px;border:1.5px solid var(--teal);
+  background:transparent;color:var(--teal);font-size:14px;font-weight:500;
+  transition:all .12s ease;
+}
+.chip:hover{background:var(--mint);}
+.chip.on{background:var(--teal);color:var(--cream);}
+.chip.mint{background:var(--mint);border-color:var(--mint2);}
+.chip.mint:hover{background:var(--mint2);}
+
+/* section labels */
+.section{padding:36px 0;}
+.sec-label{
+  display:inline-block;font-size:13px;font-weight:600;text-transform:lowercase;
+  letter-spacing:.12em;background:var(--orange);color:var(--teal);
+  padding:6px 14px;border-radius:999px;margin-bottom:18px;
+}
+.sec-title{font-size:clamp(26px,4vw,40px);margin-bottom:8px;}
+.sec-sub{max-width:480px;opacity:.85;}
+
+/* category cards */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px;}
+.cat-card{
+  border-radius:var(--radius);padding:28px 24px;border:2px solid var(--teal);
+  background:#fff;transition:transform .15s ease;display:block;
+}
+.cat-card:hover{transform:translateY(-3px);}
+.cat-card .emoji{font-size:36px;}
+.cat-card h3{font-size:24px;margin:12px 0 6px;}
+.cat-card p{font-size:15px;opacity:.85;}
+.cat-card .go{
+  display:inline-block;margin-top:16px;font-weight:600;font-size:14px;
+  border-bottom:2px solid var(--coral);padding-bottom:2px;
+}
+.cat-card.mintbg{background:var(--mint);}
+.cat-card.orangebg{background:var(--orange);}
+.cat-card.creambg{background:var(--cream2);}
+
+/* listing cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:24px;}
+.card{
+  background:#fff;border:2px solid var(--teal);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;transition:transform .15s ease;
+}
+.card:hover{transform:translateY(-3px);}
+.card .photo{
+  height:140px;display:flex;align-items:center;justify-content:center;
+  font-size:52px;position:relative;
+}
+.card .badge-new{
+  position:absolute;top:10px;left:10px;background:var(--coral);color:#fff;
+  font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;
+}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1;}
+.card .rent{font-family:'Clash Display';font-weight:700;font-size:22px;}
+.card .rent span{font-size:14px;font-weight:500;opacity:.7;}
+.card .meta{font-size:14px;opacity:.9;}
+.card .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;}
+.card .tag{
+  font-size:12px;font-weight:500;background:var(--cream2);
+  border:1px solid var(--tan);border-radius:999px;padding:3px 10px;
+}
+.card .avail{font-size:13px;margin-top:auto;padding-top:8px;opacity:.75;}
+
+/* filters */
+.filters{
+  background:#fff;border:2px solid var(--teal);border-radius:var(--radius);
+  padding:20px;margin-top:24px;display:flex;flex-direction:column;gap:14px;
+}
+.fgroup{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;}
+.fgroup .flabel{
+  font-size:13px;font-weight:600;min-width:92px;padding-top:9px;
+  text-transform:lowercase;letter-spacing:.06em;
+}
+.fgroup .chip-row{margin-top:0;}
+.count-line{margin-top:16px;font-size:14px;opacity:.8;}
+
+/* detail */
+.detail-hero{
+  height:220px;border-radius:var(--radius);border:2px solid var(--teal);
+  display:flex;align-items:center;justify-content:center;font-size:96px;margin-top:24px;
+}
+.detail-grid{display:grid;grid-template-columns:1fr;gap:20px;margin-top:24px;}
+@media(min-width:760px){.detail-grid{grid-template-columns:2fr 1fr;}}
+.panel{background:#fff;border:2px solid var(--teal);border-radius:var(--radius);padding:24px;}
+.panel h3{font-size:20px;margin-bottom:12px;}
+.fact-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--cream2);font-size:15px;}
+.fact-row:last-child{border-bottom:none;}
+.fact-row b{font-weight:600;}
+.wa-btn{
+  display:block;text-align:center;background:var(--coral);color:#fff;border:none;
+  border-radius:999px;padding:16px;font-size:17px;font-weight:600;width:100%;
+  margin-top:16px;transition:background .15s ease;
+}
+.wa-btn:hover{background:var(--orange);color:var(--teal);}
+.back-link{display:inline-block;margin-top:28px;font-weight:600;font-size:14px;border-bottom:2px solid var(--coral);padding-bottom:2px;}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:24px;}
+.stat{
+  border-radius:var(--radius);padding:22px;text-align:center;border:2px solid var(--teal);
+}
+.stat .num{font-family:'Clash Display';font-weight:700;font-size:30px;}
+.stat .lbl{font-size:14px;margin-top:4px;}
+.stat.s1{background:var(--orange);}
+.stat.s2{background:var(--mint);}
+.stat.s3{background:var(--cream2);}
+
+/* post form */
+.form-toggle{display:flex;gap:10px;margin-top:24px;}
+.form-card{background:#fff;border:2px solid var(--teal);border-radius:var(--radius);padding:26px;margin-top:20px;max-width:640px;}
+.field{margin-bottom:18px;}
+.field label{display:block;font-size:14px;font-weight:600;margin-bottom:6px;}
+.field input,.field select,.field textarea{
+  width:100%;border:1.5px solid var(--teal);border-radius:14px;
+  padding:12px 14px;font-family:inherit;font-size:15px;color:var(--teal);
+  background:var(--cream);outline:none;
+}
+.field textarea{min-height:90px;resize:vertical;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--coral);}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.submit-btn{
+  background:var(--teal);color:var(--cream);border:none;border-radius:999px;
+  padding:15px 34px;font-size:16px;font-weight:600;transition:background .15s ease;
+}
+.submit-btn:hover{background:var(--coral);}
+.success-box{
+  background:var(--mint);border:2px solid var(--teal);border-radius:var(--radius);
+  padding:34px;text-align:center;margin-top:24px;max-width:640px;
+}
+.success-box h3{font-size:26px;margin-bottom:8px;}
+
+/* footer */
+.site-footer{
+  margin-top:64px;background:var(--teal);color:var(--cream);
+  padding:48px 0 32px;
+}
+.site-footer h2{font-size:clamp(28px,5vw,52px);max-width:640px;}
+.site-footer h2 .accent{color:var(--orange);}
+.site-footer .foot-meta{
+  margin-top:36px;padding-top:20px;border-top:1px solid rgba(246,244,239,.25);
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;opacity:.85;
+}
+
+.view{display:none;}
+.view.on{display:block;}
+.empty{
+  background:var(--cream2);border:2px dashed var(--tan);border-radius:var(--radius);
+  padding:44px;text-align:center;margin-top:24px;font-size:16px;
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="#/">faff homes<span class="dot">.</span></a>
+    <nav class="nav">
+      <a href="#/rentals" data-nav="rentals">rentals</a>
+      <a href="#/services" data-nav="services">maid / cook</a>
+      <a href="#/post" data-nav="post" class="post">post a listing</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HOME -->
+  <section id="view-home" class="view">
+    <div class="hero">
+      <h1>find a place.<br><span class="accent">skip the faff.</span></h1>
+      <p>rentals and trusted house help across bangalore. straight from owners and neighbours, no broker circus.</p>
+      <form class="searchbar" id="search-form">
+        <input type="text" id="search-input" placeholder="try &quot;hsr layout&quot; or &quot;koramangala&quot;">
+        <button type="submit">search</button>
+      </form>
+      <div class="chip-row" id="home-areas"></div>
+    </div>
+
+    <div class="section">
+      <span class="sec-label">what do you need?</span>
+      <div class="cat-grid">
+        <a class="cat-card mintbg" href="#/rentals">
+          <div class="emoji">🏠</div>
+          <h3>rentals</h3>
+          <p>flats, rooms and houses across bangalore. filter by area, rent and who it's for.</p>
+          <span class="go">browse flats →</span>
+        </a>
+        <a class="cat-card orangebg" href="#/services">
+          <div class="emoji">🧹</div>
+          <h3>maid / cook</h3>
+          <p>part-time, full-time or live-in help, recommended by people in your area.</p>
+          <span class="go">find help →</span>
+        </a>
+        <a class="cat-card creambg" href="#/post">
+          <div class="emoji">📣</div>
+          <h3>post a listing</h3>
+          <p>have a place to rent out, or know a great cook? list it free in two minutes.</p>
+          <span class="go">post it free →</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="section">
+      <span class="sec-label">fresh this week</span>
+      <h2 class="sec-title">newest listings</h2>
+      <div class="grid" id="home-newest"></div>
+    </div>
+
+    <div class="section">
+      <div class="stats">
+        <div class="stat s1"><div class="num">500+</div><div class="lbl">listings this week</div></div>
+        <div class="stat s2"><div class="num">0</div><div class="lbl">broker faff</div></div>
+        <div class="stat s3"><div class="num">100%</div><div class="lbl">whatsapp</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RENTALS -->
+  <section id="view-rentals" class="view">
+    <div class="section">
+      <span class="sec-label">rentals</span>
+      <h2 class="sec-title">flats and rooms in <span class="accent">bangalore</span></h2>
+      <p class="sec-sub">every listing comes from a real owner or tenant. tap one to see the details and ping them on whatsapp.</p>
+      <div class="filters" id="rental-filters"></div>
+      <div class="count-line" id="rental-count"></div>
+      <div class="grid" id="rental-grid"></div>
+    </div>
+  </section>
+
+  <!-- DETAIL -->
+  <section id="view-detail" class="view">
+    <a class="back-link" href="#/rentals">← back to rentals</a>
+    <div id="detail-body"></div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="view-services" class="view">
+    <div class="section">
+      <span class="sec-label">maid / cook</span>
+      <h2 class="sec-title">house help, <span class="accent">vouched for</span></h2>
+      <p class="sec-sub">maids and cooks recommended by real households. message them directly on whatsapp.</p>
+      <div class="filters" id="service-filters"></div>
+      <div class="count-line" id="service-count"></div>
+      <div class="grid" id="service-grid"></div>
+    </div>
+  </section>
+
+  <!-- POST -->
+  <section id="view-post" class="view">
+    <div class="section">
+      <span class="sec-label">post a listing</span>
+      <h2 class="sec-title">got a place or a person? <span class="accent">list it free.</span></h2>
+      <div class="form-toggle">
+        <button class="chip on" id="toggle-rental" type="button">🏠 rental</button>
+        <button class="chip" id="toggle-service" type="button">🧹 maid / cook</button>
+      </div>
+      <form class="form-card" id="post-form">
+        <div id="rental-fields">
+          <div class="frow">
+            <div class="field"><label>rent (₹ / month)</label><input required name="rent" type="number" min="1000" placeholder="18000"></div>
+            <div class="field"><label>deposit (₹)</label><input required name="deposit" type="number" min="0" placeholder="50000"></div>
+          </div>
+          <div class="frow">
+            <div class="field"><label>bhk</label>
+              <select name="bhk"><option>1RK</option><option selected>1BHK</option><option>2BHK</option><option>3BHK</option><option>4BHK</option></select>
+            </div>
+            <div class="field"><label>area</label>
+              <select name="area" id="rental-area-select"></select>
+            </div>
+          </div>
+          <div class="frow">
+            <div class="field"><label>furnishing</label>
+              <select name="furnishing"><option>fully furnished</option><option>semi furnished</option><option>unfurnished</option></select>
+            </div>
+            <div class="field"><label>who is it for?</label>
+              <select name="tenant"><option>anyone</option><option>bachelors</option><option>girls</option><option>boys</option><option>family</option></select>
+            </div>
+          </div>
+          <div class="field"><label>available from</label><input required name="available" type="date"></div>
+        </div>
+        <div id="service-fields" style="display:none">
+          <div class="frow">
+            <div class="field"><label>role</label>
+              <select name="role"><option>maid</option><option>cook</option><option>maid + cook</option></select>
+            </div>
+            <div class="field"><label>area</label>
+              <select name="sarea" id="service-area-select"></select>
+            </div>
+          </div>
+          <div class="frow">
+            <div class="field"><label>timing</label>
+              <select name="timing"><option>part-time</option><option>full-time</option><option>live-in</option></select>
+            </div>
+            <div class="field"><label>expected salary (₹ / month)</label><input name="salary" type="number" min="1000" placeholder="8000"></div>
+          </div>
+          <div class="field"><label>languages</label><input name="languages" type="text" placeholder="hindi, kannada"></div>
+        </div>
+        <div class="frow">
+          <div class="field"><label>your name</label><input required name="name" type="text" placeholder="priya s"></div>
+          <div class="field"><label>whatsapp number</label><input required name="phone" type="tel" placeholder="98xxxxxxxx"></div>
+        </div>
+        <div class="field"><label>short description</label><textarea name="desc" placeholder="east-facing 2bhk on the 3rd floor, lift, covered parking, 5 min from the metro."></textarea></div>
+        <button class="submit-btn" type="submit">post it free</button>
+      </form>
+      <div class="success-box" id="post-success" style="display:none">
+        <h3>listed. 🎉</h3>
+        <p>we'll ping you when someone's interested. your listing is live on this device now.</p>
+        <div class="chip-row" style="justify-content:center;margin-top:18px">
+          <a class="chip" href="#/rentals" id="success-view-link">view it →</a>
+          <button class="chip" id="post-another" type="button">post another</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <h2>the chillest way to move house <span class="accent">you know.</span></h2>
+    <div class="foot-meta">
+      <span>faff homes · bangalore (more cities soon)</span>
+      <span>© 2026 · made with zero broker faff</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const AREAS = ["HSR Layout","Koramangala","Indiranagar","Whitefield","Bellandur","BTM Layout","JP Nagar","Electronic City","Sarjapur Road","Marathahalli"];
+const RENTS = [["any",null],["under 10k",[0,10000]],["10–20k",[10000,20000]],["20–30k",[20000,30000]],["30k+",[30000,Infinity]]];
+const BHKS = ["any","1RK","1BHK","2BHK","3BHK","4BHK"];
+const TENANTS = ["any","bachelors","girls","boys","family"];
+const FURN = ["any","fully furnished","semi furnished","unfurnished"];
+const ROLES = ["any","maid","cook","maid + cook"];
+const TIMINGS = ["any","part-time","full-time","live-in"];
+const PHOTO_COLORS = ["#aae0d5","#f5ac55","#d8bf93","#83c4ba","#ee5a36","#f0ece3"];
+
+const seedRentals = [
+ {id:1,rent:14000,deposit:42000,bhk:"1BHK",area:"HSR Layout",furnishing:"semi furnished",tenant:"bachelors",available:"2026-12-15",desc:"1bhk in sector 2, 2nd floor, lift, 24/7 water. 5 min from 27th main.",phone:"9000000001",name:"ravi",days:1},
+ {id:2,rent:26000,deposit:100000,bhk:"2BHK",area:"Koramangala",furnishing:"fully furnished",tenant:"family",available:"2026-12-20",desc:"east-facing 2bhk in 5th block, covered parking, modular kitchen.",phone:"9000000002",name:"sunita",days:1},
+ {id:3,rent:8500,deposit:25000,bhk:"1RK",area:"Electronic City",furnishing:"semi furnished",tenant:"boys",available:"2026-12-10",desc:"compact 1rk near wipro gate, wifi included, no brokerage.",phone:"9000000003",name:"imran",days:2},
+ {id:4,rent:22000,deposit:80000,bhk:"2BHK",area:"Whitefield",furnishing:"unfurnished",tenant:"family",available:"2026-12-18",desc:"2bhk in gated society near itpl, club house and pool access.",phone:"9000000004",name:"deepak",days:2},
+ {id:5,rent:11500,deposit:35000,bhk:"1BHK",area:"BTM Layout",furnishing:"semi furnished",tenant:"girls",available:"2026-12-12",desc:"1bhk 2nd stage, girls only, safe lane, owner stays next door.",phone:"9000000005",name:"meena",days:3},
+ {id:6,rent:34000,deposit:150000,bhk:"3BHK",area:"Indiranagar",furnishing:"fully furnished",tenant:"anyone",available:"2027-01-01",desc:"spacious 3bhk near 100ft road, 2 balconies, servant room.",phone:"9000000006",name:"arjun",days:3},
+ {id:7,rent:16500,deposit:50000,bhk:"2BHK",area:"Bellandur",furnishing:"semi furnished",tenant:"bachelors",available:"2026-12-14",desc:"2bhk near eco space, sharing friendly, 3 min to bus stop.",phone:"9000000007",name:"farhan",days:4},
+ {id:8,rent:9500,deposit:30000,bhk:"1BHK",area:"Marathahalli",furnishing:"unfurnished",tenant:"anyone",available:"2026-12-11",desc:"simple 1bhk near multiplex, ground floor, separate meter.",phone:"9000000008",name:"lakshmi",days:4},
+ {id:9,rent:19500,deposit:60000,bhk:"2BHK",area:"JP Nagar",furnishing:"fully furnished",tenant:"girls",available:"2026-12-22",desc:"fully done up 2bhk 6th phase, washing machine, fridge, wifi.",phone:"9000000009",name:"divya",days:5},
+ {id:10,rent:45000,deposit:200000,bhk:"3BHK",area:"Indiranagar",furnishing:"fully furnished",tenant:"family",available:"2027-01-05",desc:"premium 3bhk penthouse, terrace, 2 covered parks.",phone:"9000000010",name:"vikram",days:6},
+ {id:11,rent:13000,deposit:40000,bhk:"1BHK",area:"Sarjapur Road",furnishing:"semi furnished",tenant:"anyone",available:"2026-12-16",desc:"1bhk near wipro sez, east facing, borewell + cauvery water.",phone:"9000000011",name:"prakash",days:6},
+ {id:12,rent:28000,deposit:120000,bhk:"2BHK",area:"HSR Layout",furnishing:"fully furnished",tenant:"family",available:"2026-12-28",desc:"corner 2bhk in sector 4, park facing, modular kitchen, ac in both rooms.",phone:"9000000012",name:"nandini",days:7}
+];
+
+const seedServices = [
+ {id:1,role:"maid",area:"HSR Layout",timing:"part-time",salary:6000,languages:"hindi, kannada",desc:"morning slot, cleaning + utensils, references from 2 houses in sector 2.",phone:"9100000001",name:"geeta",days:1},
+ {id:2,role:"cook",area:"Koramangala",timing:"part-time",salary:8000,languages:"hindi, bengali",desc:"north indian + bengali food, lunch and dinner, 5 years experience.",phone:"9100000002",name:"ramesh",days:1},
+ {id:3,role:"maid + cook",area:"Whitefield",timing:"full-time",salary:15000,languages:"telugu, hindi",desc:"full day help, cooking + cleaning, currently in itpl area.",phone:"9100000003",name:"lakshmamma",days:2},
+ {id:4,role:"cook",area:"Indiranagar",timing:"part-time",salary:9000,languages:"kannada, tamil",desc:"south indian specialist, breakfast + lunch, near 12th main.",phone:"9100000004",name:"murugan",days:2},
+ {id:5,role:"maid",area:"Bellandur",timing:"part-time",salary:5500,languages:"hindi",desc:"evening slot free, cleaning only, works in 3 flats in eco world.",phone:"9100000005",name:"sita",days:3},
+ {id:6,role:"maid + cook",area:"JP Nagar",timing:"live-in",salary:18000,languages:"kannada, hindi",desc:"live-in help for elderly couple, patient and experienced.",phone:"9100000006",name:"ratna",days:3},
+ {id:7,role:"cook",area:"BTM Layout",timing:"part-time",salary:7000,languages:"hindi, odia",desc:"simple home food, tiffin service also possible.",phone:"9100000007",name:"pradeep",days:4},
+ {id:8,role:"maid",area:"Electronic City",furnishing:"",timing:"part-time",salary:5000,languages:"kannada",desc:"utensils + mopping, morning 7-9, phase 1 only.",phone:"9100000008",name:"puttamma",days:5},
+ {id:9,role:"cook",area:"Sarjapur Road",timing:"full-time",salary:14000,languages:"hindi, nepali",desc:"north + south indian, can handle a family of 6.",phone:"9100000009",name:"bikash",days:5},
+ {id:10,role:"maid",area:"Marathahalli",timing:"part-time",salary:4500,languages:"kannada, telugu",desc:"quick and reliable, weekly off sunday.",phone:"9100000010",name:"anitha",days:6},
+ {id:11,role:"maid + cook",area:"Koramangala",timing:"full-time",salary:16000,languages:"hindi",desc:"all-rounder, childcare experience too, verified references.",phone:"9100000011",name:"savita",days:7},
+ {id:12,role:"cook",area:"HSR Layout",timing:"part-time",salary:7500,languages:"kannada, hindi",desc:"veg specialist, jain food possible, morning slot.",phone:"9100000012",name:"shobha",days:7}
+];
+
+function load(key, seed){
+  try{
+    const extra = JSON.parse(localStorage.getItem(key) || "[]");
+    return [...extra, ...seed];
+  }catch(e){ return [...seed]; }
+}
+function save(key, item){
+  try{
+    const extra = JSON.parse(localStorage.getItem(key) || "[]");
+    extra.unshift(item);
+    localStorage.setItem(key, JSON.stringify(extra));
+    return true;
+  }catch(e){ return false; }
+}
+
+let rentals = load("fh-rentals", seedRentals);
+let services = load("fh-services", seedServices);
+
+const fmt = n => "₹" + Number(n).toLocaleString("en-IN");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const photoBg = i => PHOTO_COLORS[i % PHOTO_COLORS.length];
+
+const rf = {area:"any", rent:"any", bhk:"any", tenant:"any", furnishing:"any", search:""};
+const sf = {role:"any", area:"any", timing:"any"};
+
+function rentalCard(r, i){
+  return `<a class="card" href="#/rental/${r.id}">
+    <div class="photo" style="background:${photoBg(i)}">🏠${r.fresh?'<span class="badge-new">new</span>':''}</div>
+    <div class="body">
+      <div class="rent">${fmt(r.rent)}<span>/mo</span></div>
+      <div class="meta">${esc(r.bhk)} · ${esc(r.area)}</div>
+      <div class="tags"><span class="tag">${esc(r.furnishing)}</span><span class="tag">${esc(r.tenant)}</span></div>
+      <div class="avail">available ${esc(r.available)} · deposit ${fmt(r.deposit)}</div>
+    </div>
+  </a>`;
+}
+function serviceCard(s, i){
+  return `<div class="card">
+    <div class="photo" style="background:${photoBg(i+2)}">🧹${s.fresh?'<span class="badge-new">new</span>':''}</div>
+    <div class="body">
+      <div class="rent">${esc(s.role)}<span> · ${esc(s.timing)}</span></div>
+      <div class="meta">${esc(s.area)} · ${s.salary?fmt(s.salary)+"/mo":"salary on call"}</div>
+      <div class="tags"><span class="tag">${esc(s.languages||"—")}</span></div>
+      <div class="avail">${esc(s.desc)}</div>
+      <a class="wa-btn" href="https://wa.me/91${esc(s.phone)}?text=${encodeURIComponent("hi! saw your "+s.role+" listing on faff homes. is this still available?")}" target="_blank" rel="noopener">whatsapp ${esc(s.name)} →</a>
+    </div>
+  </div>`;
+}
+
+function chips(opts, cur, key, group){
+  return `<div class="fgroup"><span class="flabel">${group}</span><div class="chip-row">` +
+    opts.map(o=>{
+      const v = Array.isArray(o)?o[0]:o;
+      return `<button type="button" class="chip ${cur===v?'on':''}" data-fkey="${key}" data-fval="${esc(v)}">${esc(v)}</button>`;
+    }).join("") + `</div></div>`;
+}
+
+function renderRentalFilters(){
+  document.getElementById("rental-filters").innerHTML =
+    chips(["any",...AREAS], rf.area, "area", "area") +
+    chips(RENTS, rf.rent, "rent", "rent") +
+    chips(BHKS, rf.bhk, "bhk", "bhk") +
+    chips(TENANTS, rf.tenant, "tenant", "for") +
+    chips(FURN, rf.furnishing, "furnishing", "furnishing");
+}
+function renderServiceFilters(){
+  document.getElementById("service-filters").innerHTML =
+    chips(ROLES, sf.role, "role", "role") +
+    chips(["any",...AREAS], sf.area, "area", "area") +
+    chips(TIMINGS, sf.timing, "timing", "timing");
+}
+
+function matchRent(rent, label){
+  const r = RENTS.find(x=>x[0]===label);
+  if(!r || !r[1]) return true;
+  return rent >= r[1][0] && rent < r[1][1];
+}
+
+function renderRentals(){
+  const list = rentals.filter(r =>
+    (rf.area==="any" || r.area===rf.area) &&
+    matchRent(r.rent, rf.rent) &&
+    (rf.bhk==="any" || r.bhk===rf.bhk) &&
+    (rf.tenant==="any" || r.tenant===rf.tenant || r.tenant==="anyone") &&
+    (rf.furnishing==="any" || r.furnishing===rf.furnishing) &&
+    (!rf.search || (r.area+" "+r.desc).toLowerCase().includes(rf.search))
+  );
+  const grid = document.getElementById("rental-grid");
+  grid.innerHTML = list.length ? list.map(rentalCard).join("") :
+    `<div class="empty" style="grid-column:1/-1">nothing matches that combo yet. loosen a filter or two.</div>`;
+  document.getElementById("rental-count").textContent =
+    `${list.length} of ${rentals.length} listings` + (rf.search?` · matching "${rf.search}"`:"");
+  renderRentalFilters();
+}
+
+function renderServices(){
+  const list = services.filter(s =>
+    (sf.role==="any" || s.role===sf.role) &&
+    (sf.area==="any" || s.area===sf.area) &&
+    (sf.timing==="any" || s.timing===sf.timing)
+  );
+  const grid = document.getElementById("service-grid");
+  grid.innerHTML = list.length ? list.map(serviceCard).join("") :
+    `<div class="empty" style="grid-column:1/-1">no one matches that yet. try another area or timing.</div>`;
+  document.getElementById("service-count").textContent = `${list.length} of ${services.length} people`;
+  renderServiceFilters();
+}
+
+function renderHome(){
+  const newest = [...rentals].sort((a,b)=>(a.days||0)-(b.days||0)).slice(0,6);
+  document.getElementById("home-newest").innerHTML = newest.map(rentalCard).join("");
+  document.getElementById("home-areas").innerHTML =
+    AREAS.map(a=>`<button type="button" class="chip mint" data-area="${esc(a)}">${esc(a.toLowerCase())}</button>`).join("");
+}
+
+function renderDetail(id){
+  const r = rentals.find(x=>String(x.id)===String(id));
+  const el = document.getElementById("detail-body");
+  if(!r){ el.innerHTML = `<div class="empty">that listing isn't here anymore.</div>`; return; }
+  const idx = rentals.indexOf(r);
+  el.innerHTML = `
+    <div class="detail-hero" style="background:${photoBg(idx)}">🏠</div>
+    <div class="detail-grid">
+      <div class="panel">
+        <h3>${esc(r.bhk)} in ${esc(r.area)} <span class="accent">· ${fmt(r.rent)}/mo</span></h3>
+        <div class="fact-row"><span>deposit</span><b>${fmt(r.deposit)}</b></div>
+        <div class="fact-row"><span>furnishing</span><b>${esc(r.furnishing)}</b></div>
+        <div class="fact-row"><span>best for</span><b>${esc(r.tenant)}</b></div>
+        <div class="fact-row"><span>available from</span><b>${esc(r.available)}</b></div>
+        <div class="fact-row"><span>posted</span><b>${r.days? r.days+" day"+(r.days>1?"s":"")+" ago":"today"}</b></div>
+        <p style="margin-top:14px">${esc(r.desc)}</p>
+      </div>
+      <div class="panel">
+        <h3>talk to the owner</h3>
+        <p style="font-size:14px;opacity:.85">listed by ${esc(r.name)}. no brokers in the middle, you message them directly.</p>
+        <a class="wa-btn" href="https://wa.me/91${esc(r.phone)}?text=${encodeURIComponent("hi! saw your "+r.bhk+" in "+r.area+" on faff homes ("+fmt(r.rent)+"/mo). is it still available?")}" target="_blank" rel="noopener">whatsapp ${esc(r.name)} →</a>
+        <p style="font-size:12px;opacity:.6;margin-top:12px">tip: always visit before paying anything. we don't verify listings yet.</p>
+      </div>
+    </div>`;
+}
+
+const VIEWS = {"":"home","rentals":"rentals","services":"services","post":"post"};
+function route(){
+  const h = location.hash.replace(/^#\//,"");
+  let view = "home", arg = null;
+  if(h.startsWith("rental/")){ view = "detail"; arg = h.split("/")[1]; }
+  else view = VIEWS[h] || "home";
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("on"));
+  document.getElementById("view-"+view).classList.add("on");
+  document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("active", a.dataset.nav===h || (view==="detail"&&a.dataset.nav==="rentals")));
+  if(view==="home") renderHome();
+  if(view==="rentals") renderRentals();
+  if(view==="services") renderServices();
+  if(view==="detail") renderDetail(arg);
+  window.scrollTo(0,0);
+}
+
+document.addEventListener("click", e=>{
+  const chipBtn = e.target.closest(".chip[data-fkey]");
+  if(chipBtn){
+    const k = chipBtn.dataset.fkey, v = chipBtn.dataset.fval;
+    if(k in rf) rf[k]=v;
+    if(k in sf) sf[k]=v;
+    renderRentals(); renderServices();
+    return;
+  }
+  const areaBtn = e.target.closest(".chip[data-area]");
+  if(areaBtn){
+    rf.area = areaBtn.dataset.area;
+    location.hash = "#/rentals";
+  }
+});
+
+document.getElementById("search-form").addEventListener("submit", e=>{
+  e.preventDefault();
+  const q = document.getElementById("search-input").value.trim().toLowerCase();
+  rf.search = q;
+  const area = AREAS.find(a=>a.toLowerCase().includes(q));
+  rf.area = area || "any";
+  location.hash = "#/rentals";
+});
+
+/* post form */
+let postKind = "rental";
+function setKind(k){
+  postKind = k;
+  document.getElementById("toggle-rental").classList.toggle("on", k==="rental");
+  document.getElementById("toggle-service").classList.toggle("on", k==="service");
+  document.getElementById("rental-fields").style.display = k==="rental"?"":"none";
+  document.getElementById("service-fields").style.display = k==="service"?"":"none";
+}
+document.getElementById("toggle-rental").onclick = ()=>setKind("rental");
+document.getElementById("toggle-service").onclick = ()=>setKind("service");
+
+document.getElementById("post-form").addEventListener("submit", e=>{
+  e.preventDefault();
+  const d = new FormData(e.target);
+  if(postKind==="rental"){
+    const item = {
+      id: Date.now(), rent:+d.get("rent"), deposit:+d.get("deposit"),
+      bhk:d.get("bhk"), area:d.get("area"), furnishing:d.get("furnishing"),
+      tenant:d.get("tenant"), available:d.get("available"),
+      desc:d.get("desc")||"no description yet.", phone:String(d.get("phone")).replace(/\D/g,"").slice(-10),
+      name:d.get("name"), days:0, fresh:true
+    };
+    if(save("fh-rentals", item)) rentals.unshift(item); else { rentals.unshift(item); }
+    document.getElementById("success-view-link").setAttribute("href","#/rentals");
+  } else {
+    const item = {
+      id: Date.now(), role:d.get("role"), area:d.get("sarea"), timing:d.get("timing"),
+      salary:+d.get("salary")||null, languages:d.get("languages")||"",
+      desc:d.get("desc")||"no description yet.", phone:String(d.get("phone")).replace(/\D/g,"").slice(-10),
+      name:d.get("name"), days:0, fresh:true
+    };
+    if(save("fh-services", item)) services.unshift(item); else { services.unshift(item); }
+    document.getElementById("success-view-link").setAttribute("href","#/services");
+  }
+  document.getElementById("post-form").style.display = "none";
+  document.getElementById("post-success").style.display = "";
+});
+document.getElementById("post-another").onclick = ()=>{
+  document.getElementById("post-form").reset();
+  document.getElementById("post-form").style.display = "";
+  document.getElementById("post-success").style.display = "none";
+};
+
+/* init */
+const opts = AREAS.map(a=>`<option>${esc(a)}</option>`).join("");
+document.getElementById("rental-area-select").innerHTML = opts;
+document.getElementById("service-area-select").innerHTML = opts;
+window.addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>
